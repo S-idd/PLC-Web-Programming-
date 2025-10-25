@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Algorithm Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes sorted-glow {
+            0% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.8), 0 0 30px rgba(34, 197, 94, 0.6); }
+            100% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.5); }
+        }
+        .animate-sorted-glow {
+            animation: sorted-glow 1s ease-in-out;
+        }
+        .algorithm-select {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-md p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">AlgoViz</h1>
+            <ul class="flex space-x-6">
+                <li><a href="index.html" class="text-blue-500 hover:text-blue-700">Home</a></li>
+                <li><a href="algorithms.html" class="text-blue-500 hover:text-blue-700">Algorithms</a></li>
+                <li><a href="about.html" class="text-blue-500 hover:text-blue-700">About Us</a></li>
+                <li><a href="visualizer.html" class="text-green-500 font-semibold">Visualizer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-4 max-w-6xl">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Dynamic Algorithm Visualizer</h1>
+        
+        <!-- Control Panel -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label for="algorithm" class="block text-sm font-medium text-gray-700">Select Algorithm</label>
+                    <select id="algorithm" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm algorithm-select">
+                        <!-- Sorting Algorithms -->
+                        <optgroup label="🔢 Sorting Algorithms">
+                            <option value="bubbleSort">Bubble Sort - O(n²)</option>
+                            <option value="quickSort">Quick Sort - O(n log n)</option>
+                            <option value="mergeSort">Merge Sort - O(n log n)</option>
+                            <option value="insertionSort">Insertion Sort - O(n²)</option>
+                            <option value="selectionSort">Selection Sort - O(n²)</option>
+                            <option value="heapSort">Heap Sort - O(n log n)</option>
+                            <option value="radixSort">Radix Sort - O(nk)</option>
+                            <option value="shellSort">Shell Sort - O(n log n)</option>
+                            <option value="timSort">Tim Sort - O(n log n)</option>
+                            <option value="countingSort">Counting Sort - O(n + k)</option>
+                            <option value="bucketSort">Bucket Sort - O(n + k)</option>
+                            <option value="cocktailShakerSort">Cocktail Shaker Sort - O(n²)</option>
+                            <option value="combSort">Comb Sort - O(n log n)</option>
+                            <option value="gnomeSort">Gnome Sort - O(n²)</option>
+                            <option value="oddEvenSort">Odd-Even Sort - O(n²)</option>
+                            <option value="librarySort">Library Sort - O(n log n)</option>
+                            <option value="patienceSort">Patience Sort - O(n log n)</option>
+                            <option value="strandSort">Strand Sort - O(n²)</option>
+                            <option value="tournamentSort">Tournament Sort - O(n log n)</option>
+                            <option value="cycleSort">Cycle Sort - O(n²)</option>
+                        </optgroup>
+                        
+                        <!-- Searching Algorithms -->
+                        <optgroup label="🔍 Searching Algorithms">
+                            <option value="linearSearch">Linear Search - O(n)</option>
+                            <option value="binarySearch">Binary Search - O(log n)</option>
+                            <option value="ternarySearch">Ternary Search - O(log₃ n)</option>
+                            <option value="jumpSearch">Jump Search - O(√n)</option>
+                            <option value="interpolationSearch">Interpolation Search - O(log log n)</option>
+                            <option value="exponentialSearch">Exponential Search - O(log n)</option>
+                            <option value="fibonacciSearch">Fibonacci Search - O(log n)</option>
+                            <option value="hashSearch">Hash-based Search - O(1) avg</option>
+                            <option value="bstSearch">Tree Search (BST) - O(log n)</option>
+                            <option value="grokkingSearch">Grokking Search - O(n)</option>
+                        </optgroup>
+                        
+                        <!-- Pathfinding Algorithms -->
+                        <optgroup label="🗺️ Graph/Pathfinding Algorithms">
+                            <option value="bfs">BFS - O(V+E)</option>
+                            <option value="dfs">DFS - O(V+E)</option>
+                            <option value="dijkstra">Dijkstra's - O((V+E) log V)</option>
+                            <option value="astar">A* - O((V+E) log V)</option>
+                            <option value="bellmanFord">Bellman-Ford - O(VE)</option>
+                            <option value="floydWarshall">Floyd-Warshall - O(V³)</option>
+                            <option value="kruskal">Kruskal's - O(E log V)</option>
+                            <option value="prim">Prim's - O(V²)</option>
+                            <option value="topologicalSort">Topological Sort - O(V+E)</option>
+                            <option value="kosaraju">Strongly Connected Components (Kosaraju) - O(V+E)</option>
+                            <option value="tarjan">Tarjan's - O(V+E)</option>
+                            <option value="johnson">Johnson's - O(V² log V + VE)</option>
+                            <option value="bidirectionalSearch">Bidirectional Search - O(b^(d/2))</option>
+                            <option value="idaStar">IDA* - O(b^d)</option>
+                            <option value="greedyBestFirst">Greedy Best-First - O(b^d)</option>
+                            <option value="jumpPointSearch">Jump Point Search - O(n)</option>
+                            <option value="thetaStar">Theta* - O(b^d)</option>
+                            <option value="rrt">RRT - O(n)</option>
+                            <option value="dStar">D* - O(n)</option>
+                            <option value="additional">Additional Graph Algorithm - O(n)</option>
+                        </optgroup>
+                        
+                        <!-- Data Structure Algorithms -->
+                        <optgroup label="🏗️ Data Structure Operations">
+                            <option value="treeTraversal">Binary Tree Traversal - O(n)</option>
+                            <option value="avlTree">AVL Tree Operations - O(log n)</option>
+                            <option value="redBlackTree">Red-Black Tree - O(log n)</option>
+                            <option value="trie">Trie Operations - O(m)</option>
+                            <option value="heapOps">Heap Operations - O(log n)</option>
+                            <option value="stackOps">Stack Operations - O(1)</option>
+                            <option value="queueOps">Queue Operations - O(1)</option>
+                            <option value="segmentTree">Segment Tree - O(log n)</option>
+                            <option value="fenwickTree">Fenwick Tree - O(log n)</option>
+                            <option value="dsu">Disjoint Set Union - O(α(n))</option>
+                        </optgroup>
+                        
+                        <!-- Machine Learning Algorithms -->
+                        <optgroup label="🤖 Machine Learning Algorithms">
+                            <option value="kmeans">K-Means Clustering - O(n)</option>
+                            <option value="knn">K-Nearest Neighbors - O(n)</option>
+                            <option value="svm">Support Vector Machine - O(n³)</option>
+                            <option value="decisionTree">Decision Tree - O(n log n)</option>
+                            <option value="randomForest">Random Forest - O(n log n)</option>
+                            <option value="gradientBoosting">Gradient Boosting - O(n)</option>
+                            <option value="neuralNetwork">Neural Network - O(n)</option>
+                            <option value="pca">Principal Component Analysis - O(n³)</option>
+                            <option value="linearRegression">Linear Regression - O(n)</option>
+                            <option value="logisticRegression">Logistic Regression - O(n)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div>
+                    <label for="speed" class="block text-sm font-medium text-gray-700">Animation Speed</label>
+                    <select id="speed" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <option value="2000">Very Slow (2s/step)</option>
+                        <option value="1000">Slow (1s/step)</option>
+                        <option value="500" selected>Medium (0.5s/step)</option>
+                        <option value="250">Fast (0.25s/step)</option>
+                        <option value="100">Very Fast (0.1s/step)</option>
+                        <option value="50">Ultra Fast (0.05s/step)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="size" class="block text-sm font-medium text-gray-700">Data Size</label>
+                    <input type="number" id="size" min="5" max="50" value="10" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" aria-describedby="size-help">
+                    <p id="size-help" class="text-xs text-gray-500">For sorting/searching: array size (5-50). For pathfinding: grid size (5x5 to 50x50).</p>
+                </div>
+            </div>
+            
+            <!-- Algorithm Info Display -->
+            <div id="algorithm-info" class="mt-4 p-4 bg-gray-50 rounded-md hidden">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Algorithm Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div>
+                        <span class="font-medium text-gray-600">Category:</span>
+                        <span id="algo-category" class="text-blue-600"></span>
+                    </div>
+                    <div>
+                        <span class="font-medium text-gray-600">Complexity:</span>
+                        <span id="algo-complexity" class="text-green-600 font-mono"></span>
+                    </div>
+                    <div>
+                        <span class="font-medium text-gray-600">Type:</span>
+                        <span id="algo-type" class="text-purple-600"></span>
+                    </div>
+                </div>
+                <p id="algo-description" class="mt-2 text-gray-700"></p>
+            </div>
+            
+            <div class="mt-4 flex flex-wrap gap-4 justify-center">
+                <button id="generate" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">Generate Data</button>
+                <button id="start" class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors" disabled>Start</button>
+                <button id="pause" class="px-4 py-2 bg-yellow-500 text-white rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-colors" disabled>Pause</button>
+                <button id="reset" class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors">Reset</button>
+                <button id="force-sorted" class="px-4 py-2 bg-purple-500 text-white rounded-md hover:bg-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors">Force Sorted</button>
+            </div>
+        </div>
+        
+        <!-- Visualization Area -->
+        <div id="visualization" class="bg-white p-4 rounded-lg shadow-md min-h-[400px] flex items-end justify-center relative">
+            <canvas id="canvas" class="w-full h-full hidden border border-gray-200 rounded" aria-label="Algorithm Visualization Canvas"></canvas>
+            <div id="sorting-bars" class="flex items-end justify-center w-full h-[350px] gap-1"></div>
+            
+            <!-- Loading indicator -->
+            <div id="loading" class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-75 hidden">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+            </div>
+        </div>
+        
+        <!-- Statistics Panel -->
+        <div class="bg-white p-4 rounded-lg shadow-md mt-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div>
+                    <span class="block text-2xl font-bold text-blue-600" id="comparisons">0</span>
+                    <span class="text-sm text-gray-600">Comparisons</span>
+                </div>
+                <div>
+                    <span class="block text-2xl font-bold text-green-600" id="swaps">0</span>
+                    <span class="text-sm text-gray-600">Swaps/Moves</span>
+                </div>
+                <div>
+                    <span class="block text-2xl font-bold text-purple-600" id="steps">0</span>
+                    <span class="text-sm text-gray-600">Total Steps</span>
+                </div>
+                <div>
+                    <span class="block text-2xl font-bold text-orange-600" id="time-elapsed">0.0s</span>
+                    <span class="text-sm text-gray-600">Time Elapsed</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Status Display -->
+        <p id="status" class="text-center mt-4 text-lg font-medium text-gray-700" aria-live="polite">Select an algorithm and generate data to begin visualization.</p>
+        
+        <!-- Quick Help -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
+            <h3 class="text-lg font-semibold text-blue-800 mb-2">Quick Help</h3>
+            <ul class="text-sm text-blue-700 space-y-1">
+                <li><strong>Sorting/Searching:</strong> Visualized as animated bars</li>
+                <li><strong>Pathfinding:</strong> Visualized as grid with walls (black), start (green), end (red)</li>
+                <li><strong>Data Structures:</strong> Visualized as interactive operations on data</li>
+                <li><strong>Machine Learning:</strong> Visualized as data processing steps</li>
+                <li><strong>Controls:</strong> Generate → Start → Pause/Resume → Reset</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Algorithm information database
+        const algorithmInfo = {
+            // Sorting
+            bubbleSort: {category: 'Sorting', complexity: 'O(n²)', type: 'Comparison-based', description: 'Simple sorting by repeatedly swapping adjacent elements that are in wrong order.'},
+            quickSort: {category: 'Sorting', complexity: 'O(n log n)', type: 'Divide & Conquer', description: 'Efficient sorting using pivot partitioning to divide array into smaller subarrays.'},
+            mergeSort: {category: 'Sorting', complexity: 'O(n log n)', type: 'Divide & Conquer', description: 'Stable sorting algorithm that divides array into halves and merges sorted results.'},
+            insertionSort: {category: 'Sorting', complexity: 'O(n²)', type: 'Comparison-based', description: 'Builds sorted array one element at a time by inserting elements into correct position.'},
+            selectionSort: {category: 'Sorting', complexity: 'O(n²)', type: 'Comparison-based', description: 'Sorts by repeatedly selecting minimum element and placing it at beginning.'},
+            
+            // Searching
+            linearSearch: {category: 'Searching', complexity: 'O(n)', type: 'Sequential', description: 'Searches for element by checking each item sequentially until found.'},
+            binarySearch: {category: 'Searching', complexity: 'O(log n)', type: 'Divide & Conquer', description: 'Efficient search in sorted array by repeatedly dividing search interval in half.'},
+            
+            // Pathfinding
+            bfs: {category: 'Pathfinding', complexity: 'O(V+E)', type: 'Graph Traversal', description: 'Explores graph level by level, guarantees shortest path in unweighted graphs.'},
+            dfs: {category: 'Pathfinding', complexity: 'O(V+E)', type: 'Graph Traversal', description: 'Explores as far as possible along each branch before backtracking.'},
+            dijkstra: {category: 'Pathfinding', complexity: 'O((V+E) log V)', type: 'Shortest Path', description: 'Finds shortest path in weighted graphs using greedy approach with priority queue.'},
+            astar: {category: 'Pathfinding', complexity: 'O((V+E) log V)', type: 'Heuristic Search', description: 'Optimized shortest path algorithm using heuristic to guide search toward goal.'},
+            
+            // Data Structures
+            treeTraversal: {category: 'Data Structures', complexity: 'O(n)', type: 'Tree Operation', description: 'Visits all nodes in binary tree using inorder, preorder, or postorder traversal.'},
+            avlTree: {category: 'Data Structures', complexity: 'O(log n)', type: 'Self-Balancing Tree', description: 'Maintains balance through rotations to ensure O(log n) operations.'},
+            
+            // Machine Learning
+            kmeans: {category: 'Machine Learning', complexity: 'O(n)', type: 'Clustering', description: 'Groups data into k clusters by minimizing within-cluster sum of squares.'},
+            knn: {category: 'Machine Learning', complexity: 'O(n)', type: 'Classification', description: 'Classifies data points based on majority vote of k nearest neighbors.'}
+        };
+
+        // Update algorithm info display
+        function updateAlgorithmInfo(algorithmName) {
+            const info = algorithmInfo[algorithmName];
+            const infoPanel = document.getElementById('algorithm-info');
+            
+            if (info) {
+                document.getElementById('algo-category').textContent = info.category;
+                document.getElementById('algo-complexity').textContent = info.complexity;
+                document.getElementById('algo-type').textContent = info.type;
+                document.getElementById('algo-description').textContent = info.description;
+                infoPanel.classList.remove('hidden');
+            } else {
+                infoPanel.classList.add('hidden');
+            }
+        }
+
+        // Initialize algorithm info display
+        document.addEventListener('DOMContentLoaded', () => {
+            const algorithmSelect = document.getElementById('algorithm');
+            updateAlgorithmInfo(algorithmSelect.value);
+            
+            algorithmSelect.addEventListener('change', (e) => {
+                updateAlgorithmInfo(e.target.value);
+            });
+        });
+    </script>
+    <script src="./scrpit.js"></script>
+</body>
+</html>

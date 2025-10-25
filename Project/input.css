@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom animation for sorted state */
+@layer utilities {
+  .animate-sorted-glow {
+    animation: sortedGlow 700ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+}
+
+/* Optional: Pulse highlight for interactive elements (e.g., table rows) */
+@layer utilities {
+  .animate-pulse-highlight {
+    animation: pulseHighlight 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@layer keyframes {
+  @keyframes sortedGlow {
+    0% {
+      transform: translateY(0);
+      box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    }
+    30% {
+      transform: translateY(-10px) scaleY(1.02);
+      box-shadow: 0 12px 24px rgba(16, 185, 129, 0.5); /* Light green glow */
+    }
+    100% {
+      transform: translateY(0);
+      box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    }
+  }
+
+  @keyframes pulseHighlight {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+}
+
+/* Dev-like styling: Terminal code blocks, gradients, hover effects */
+@layer components {
+  .nav-container {
+    @apply container mx-auto flex justify-between items-center;
+  }
+
+  .nav-link {
+    @apply text-blue-600 hover:text-blue-800 transition-colors duration-200 font-medium;
+  }
+
+  .nav-link-active {
+    @apply text-green-600 font-bold;
+  }
+
+  .page-content {
+    @apply container mx-auto p-6 max-w-6xl;
+  }
+
+  .hero-section {
+    @apply text-center mb-10 bg-gradient-to-r from-blue-50 to-green-50 p-10 rounded-xl shadow-lg;
+  }
+
+  .feature-card {
+    @apply bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300;
+  }
+
+  .code-block {
+    @apply bg-gray-800 text-white p-4 rounded-md font-mono text-sm overflow-x-auto; /* Terminal-like code block */
+  }
+
+  /* In @layer components */
+.table-custom {
+    @apply min-w-full bg-white border border-gray-300 rounded-lg shadow-md overflow-x-auto; /* Added overflow-x-auto for horizontal scrolling if needed */
+}
+
+  .table-header {
+    @apply bg-gray-100 text-gray-700 uppercase text-xs;
+  }
+
+  .table-cell {
+    @apply px-6 py-3 text-sm text-gray-900 hover:bg-gray-50 transition-colors duration-200;
+  }
+
+  .button-primary {
+    @apply px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200;
+  }
+}
+
+/* Responsive adjustments */
+@layer utilities {
+  @screen md {
+    .grid-cols-custom {
+      @apply grid-cols-3;
+    }
+  }
+
+  @screen sm {
+    .grid-cols-custom {
+      @apply grid-cols-1;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Map Example: Europe Continent with Clickable Countries</title>
+</head>
+<body>
+    <h1>Demonstration of HTML5 Image Map</h1>
+    <p>This page demonstrates the use of an image map on a map of the European continent. Three countries (France, Germany, and Italy) are made clickable using rectangular areas. Clicking on them will take you to their Wikipedia pages. Note: The coordinates are approximate for demonstration purposes. In a real scenario, use an image map editor to get precise coordinates.</p>
+    
+    <img src="https://www.conceptdraw.com/How-To-Guide/picture/Geo-map-europe.png" alt="Map of Europe" usemap="#europe-map" width="802" height="758">
+    
+    <map name="europe-map">
+        <!-- Approximate rect for France -->
+        <area shape="rect" coords="100,380,220,520" alt="UnitedKingdom" title="UnitedKingdom" href="https://en.wikipedia.org/wiki/UnitedKingdom" target="_blank">
+        
+        <!-- Approximate rect for Germany -->
+        <area shape="rect" coords="250,320,340,410" alt="Denmark" title="Germany" href="https://en.wikipedia.org/wiki/Denmark" target="_blank">
+        
+        <!-- Approximate rect for Italy -->
+        <area shape="rect" coords="260,430,340,560" alt="SwitzerLand" title="SwitzerLand" href="https://en.wikipedia.org/wiki/SwitzerLand" target="_blank">
+    </map>
+    
+    <p>Save this code as an .html file and open it in a browser to test the image map.</p>
+</body>
+</html>

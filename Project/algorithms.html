@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoViz - Algorithms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .table-custom {
+            min-width: 100%;
+            background-color: white;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            table-layout: fixed;
+        }
+        .table-custom th {
+            padding: 0.75rem 1.5rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: #f3f4f6;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .table-custom td {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+            color: #1f2937;
+            border-top: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+        .table-custom tr:hover {
+            background-color: #f9fafb;
+        }
+        .category-cell {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+            border-right: 2px solid #e5e7eb;
+        }
+        a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        a:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        .visualize-btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        .visualize-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .complexity-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+        }
+        @media (max-width: 768px) {
+            .table-custom {
+                font-size: 0.75rem;
+            }
+            .table-custom th,
+            .table-custom td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+    <nav class="bg-white shadow-md p-4">
+        <div class="nav-container container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">AlgoViz</h1>
+            <ul class="flex space-x-6">
+                <li><a href="index.html" class="text-blue-500 hover:text-blue-700">Home</a></li>
+                <li><a href="algorithms.html" class="text-blue-500 hover:text-blue-700">Algorithms</a></li>
+                <li><a href="about.html" class="text-blue-500 hover:text-blue-700">About Us</a></li>
+                <li><a href="visualizer.html" class="text-blue-500 hover:text-blue-700">Visualizer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-content p-4 container mx-auto max-w-7xl">
+        <div class="hero-section text-center mb-10 bg-gradient-to-r from-blue-50 to-green-50 p-10 rounded-xl shadow-lg">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Algorithms Library</h1>
+            <p class="text-lg text-gray-600 mb-6">Explore over 70 algorithms categorized for easy navigation.</p>
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-2">Example Code Snippet</h2>
+                <pre class="code-block bg-gray-800 text-white p-4 rounded-md font-mono text-sm overflow-x-auto text-left">function bubbleSort(arr) {
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = 0; j < arr.length - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            }
+        }
+    }
+    return arr;
+}</pre>
+            </div>
+        </div>
+        
+        <div class="algo-table overflow-x-auto">
+            <table class="table-custom w-full">
+                <thead>
+                    <tr>
+                        <th class="w-20">Category</th>
+                        <th class="w-48">Algorithm</th>
+                        <th class="w-32">Complexity</th>
+                        <th class="w-96">Description</th>
+                        <th class="w-24">Source</th>
+                        <th class="w-24">Visualize</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Sorting Algorithms -->
+                    <tr>
+                        <td rowspan="20" class="category-cell">Sorting</td>
+                        <td>Bubble Sort</td>
+                        <td><span class="complexity-badge">O(n²)</span></td>
+                        <td>Simple comparison-based sorting by swapping adjacent elements.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=bubbleSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Quick Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Efficient divide-and-conquer sorting with pivot partitioning.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=quickSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Merge Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Divide and conquer with merging sorted halves.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=mergeSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Insertion Sort</td>
+                        <td><span class="complexity-badge">O(n²)</span></td>
+                        <td>Builds sorted list by inserting elements one by one.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=insertionSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Selection Sort</td>
+                        <td><span class="complexity-badge">O(n²)</span></td>
+                        <td>Selects the minimum element and swaps it into position.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=selectionSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Heap Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Builds a heap and repeatedly extracts the max element.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=heapSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Radix Sort</td>
+                        <td><span class="complexity-badge">O(nk)</span></td>
+                        <td>Non-comparative sorting by digit place values.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=radixSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Shell Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Generalization of insertion sort with gaps.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=shellSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Tim Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Hybrid stable sorting combining merge and insertion sort.</td>
+                        <td><a href="#" target="_blank">Python std lib</a></td>
+                        <td><a href="visualizer.html?algo=timSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Counting Sort</td>
+                        <td><span class="complexity-badge">O(n + k)</span></td>
+                        <td>Sorts integers by counting occurrences.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=countingSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Bucket Sort</td>
+                        <td><span class="complexity-badge">O(n + k)</span></td>
+                        <td>Distributes elements into buckets and sorts individually.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=bucketSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Cocktail Shaker Sort</td>
+                        <td><span class="complexity-badge">O(n²)</span></td>
+                        <td>Bidirectional bubble sort to reduce passes.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=cocktailShakerSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Comb Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Improves bubble sort with larger gaps.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=combSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Gnome Sort</td>
+                        <td><span class="complexity-badge">O(n²)</span></td>
+                        <td>Similar to insertion sort with forward/backward movement.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=gnomeSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Odd-Even Sort</td>
+                        <td><span class="complexity-badge">O(n²)</span></td>
+                        <td>Parallel variant of bubble sort.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=oddEvenSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Library Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Gapped insertion sort for efficiency.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=librarySort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Patience Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Based on patience card game with piles.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=patienceSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Strand Sort</td>
+                        <td><span class="complexity-badge">O(n²)</span></td>
+                        <td>Sorts by extracting increasing subsequences.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=strandSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Tournament Sort</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Variant of heap sort using tournament trees.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=tournamentSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Cycle Sort</td>
+                        <td><span class="complexity-badge">O(n²)</span></td>
+                        <td>Sorts by moving elements to their correct position.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=cycleSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+
+                    <!-- Searching Algorithms -->
+                    <tr>
+                        <td rowspan="10" class="category-cell">Searching</td>
+                        <td>Linear Search</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Sequential search for an element in a list.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=linearSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Binary Search</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Fast search in sorted arrays by dividing the interval.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=binarySearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Ternary Search</td>
+                        <td><span class="complexity-badge">O(log₃ n)</span></td>
+                        <td>Divides search interval into three parts.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=ternarySearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Jump Search</td>
+                        <td><span class="complexity-badge">O(√n)</span></td>
+                        <td>Jumps ahead by fixed steps in sorted arrays.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=jumpSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Interpolation Search</td>
+                        <td><span class="complexity-badge">O(log log n)</span></td>
+                        <td>Estimates position based on value distribution.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=interpolationSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Exponential Search</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Doubles the bound until the element is found.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=exponentialSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Fibonacci Search</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Uses Fibonacci numbers to divide the search space.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=fibonacciSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Hash-based Search</td>
+                        <td><span class="complexity-badge">O(1) avg</span></td>
+                        <td>Uses hash tables for constant-time lookups.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=hashSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Tree Search (BST)</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Searches in balanced binary search trees.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=bstSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Grokking Search</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>AI-assisted search for complex data.</td>
+                        <td><a href="#" target="_blank">Custom</a></td>
+                        <td><a href="visualizer.html?algo=grokkingSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+
+                    <!-- Graph/Pathfinding Algorithms -->
+                    <tr>
+                        <td rowspan="20" class="category-cell">Graph/Pathfinding</td>
+                        <td>BFS</td>
+                        <td><span class="complexity-badge">O(V+E)</span></td>
+                        <td>Level-order traversal for shortest path in unweighted graphs.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=bfs" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>DFS</td>
+                        <td><span class="complexity-badge">O(V+E)</span></td>
+                        <td>Depth-first traversal for graph exploration.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=dfs" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Dijkstra's</td>
+                        <td><span class="complexity-badge">O((V+E) log V)</span></td>
+                        <td>Shortest path in weighted graphs using priority queue.</td>
+                        <td><a href="#" target="_blank">OpenGenus</a></td>
+                        <td><a href="visualizer.html?algo=dijkstra" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>A*</td>
+                        <td><span class="complexity-badge">O((V+E) log V)</span></td>
+                        <td>Heuristic-based shortest path for graphs with costs.</td>
+                        <td><a href="#" target="_blank">OpenGenus</a></td>
+                        <td><a href="visualizer.html?algo=astar" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Bellman-Ford</td>
+                        <td><span class="complexity-badge">O(VE)</span></td>
+                        <td>Shortest path handling negative weights.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=bellmanFord" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Floyd-Warshall</td>
+                        <td><span class="complexity-badge">O(V³)</span></td>
+                        <td>All-pairs shortest paths in weighted graphs.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=floydWarshall" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Kruskal's</td>
+                        <td><span class="complexity-badge">O(E log V)</span></td>
+                        <td>Minimum spanning tree using edge weights.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=kruskal" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Prim's</td>
+                        <td><span class="complexity-badge">O(V²)</span></td>
+                        <td>Minimum spanning tree starting from a vertex.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=prim" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Topological Sort</td>
+                        <td><span class="complexity-badge">O(V+E)</span></td>
+                        <td>Linear ordering of vertices in a directed acyclic graph.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=topologicalSort" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Strongly Connected Components (Kosaraju)</td>
+                        <td><span class="complexity-badge">O(V+E)</span></td>
+                        <td>Finds strongly connected components using DFS.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=kosaraju" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Tarjan's</td>
+                        <td><span class="complexity-badge">O(V+E)</span></td>
+                        <td>Alternative for strongly connected components.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=tarjan" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Johnson's</td>
+                        <td><span class="complexity-badge">O(V² log V + VE)</span></td>
+                        <td>All-pairs shortest paths with negative weights.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=johnson" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Bidirectional Search</td>
+                        <td><span class="complexity-badge">O(b^(d/2))</span></td>
+                        <td>Searches from both ends to meet in the middle.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=bidirectionalSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>IDA*</td>
+                        <td><span class="complexity-badge">O(b^d)</span></td>
+                        <td>Iterative deepening A* with memory efficiency.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=idaStar" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Greedy Best-First</td>
+                        <td><span class="complexity-badge">O(b^d)</span></td>
+                        <td>Heuristic-driven pathfinding prioritizing low cost.</td>
+                        <td><a href="#" target="_blank">OpenGenus</a></td>
+                        <td><a href="visualizer.html?algo=greedyBestFirst" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Jump Point Search</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Optimized A* for grid-based pathfinding.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=jumpPointSearch" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Theta*</td>
+                        <td><span class="complexity-badge">O(b^d)</span></td>
+                        <td>Any-angle pathfinding improving A*.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=thetaStar" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>RRT</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Rapidly-exploring random tree for path planning.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=rrt" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>D*</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Dynamic path planning with changing environments.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=dStar" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Additional Graph Algorithm</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Placeholder for 20th graph algorithm.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=additional" class="visualize-btn">Visualize</a></td>
+                    </tr>
+
+                    <!-- Data Structures -->
+                    <tr>
+                        <td rowspan="10" class="category-cell">Data Structures</td>
+                        <td>Binary Tree Traversal</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Inorder traversal of binary tree nodes.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=treeTraversal" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>AVL Tree Operations</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Self-balancing binary search tree with rotations.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=avlTree" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Red-Black Tree</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Self-balancing tree with color properties.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=redBlackTree" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Trie Operations</td>
+                        <td><span class="complexity-badge">O(m)</span></td>
+                        <td>Tree-based structure for string storage and retrieval.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=trie" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Heap Operations</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Binary heap for priority queue implementation.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=heapOps" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Stack Operations</td>
+                        <td><span class="complexity-badge">O(1)</span></td>
+                        <td>LIFO structure for push and pop operations.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=stackOps" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Queue Operations</td>
+                        <td><span class="complexity-badge">O(1)</span></td>
+                        <td>FIFO structure for enqueue and dequeue.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=queueOps" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Segment Tree</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Efficient range query data structure.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=segmentTree" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Fenwick Tree</td>
+                        <td><span class="complexity-badge">O(log n)</span></td>
+                        <td>Efficient prefix sum and point update structure.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=fenwickTree" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Disjoint Set Union</td>
+                        <td><span class="complexity-badge">O(α(n))</span></td>
+                        <td>Union-find data structure for connectivity.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=dsu" class="visualize-btn">Visualize</a></td>
+                    </tr>
+
+                    <!-- Machine Learning Algorithms -->
+                    <tr>
+                        <td rowspan="10" class="category-cell">Machine Learning</td>
+                        <td>K-Means Clustering</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Unsupervised clustering using centroid updates.</td>
+                        <td><a href="#" target="_blank">StackExchange</a></td>
+                        <td><a href="visualizer.html?algo=kmeans" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>K-Nearest Neighbors</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Classifies based on nearest data points.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=knn" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Support Vector Machine</td>
+                        <td><span class="complexity-badge">O(n³)</span></td>
+                        <td>Binary classification with maximum margin.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=svm" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Decision Tree</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Tree-based classification or regression.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=decisionTree" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Random Forest</td>
+                        <td><span class="complexity-badge">O(n log n)</span></td>
+                        <td>Ensemble of decision trees for robustness.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=randomForest" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Gradient Boosting</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Boosts weak learners iteratively.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=gradientBoosting" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Neural Network</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Multi-layer perceptron for deep learning.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=neuralNetwork" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Principal Component Analysis</td>
+                        <td><span class="complexity-badge">O(n³)</span></td>
+                        <td>Dimensionality reduction technique.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=pca" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Linear Regression</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Fits a linear model to data points.</td>
+                        <td><a href="#" target="_blank">USFCA</a></td>
+                        <td><a href="visualizer.html?algo=linearRegression" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                    <tr>
+                        <td>Logistic Regression</td>
+                        <td><span class="complexity-badge">O(n)</span></td>
+                        <td>Binary classification with sigmoid function.</td>
+                        <td><a href="#" target="_blank">Wikipedia</a></td>
+                        <td><a href="visualizer.html?algo=logisticRegression" class="visualize-btn">Visualize</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="mt-12 text-center">
+            <p class="text-gray-600">Total Algorithms: <span class="font-bold text-blue-600">70</span></p>
+            <p class="text-sm text-gray-500 mt-2">Click on any "Visualize" button to see the algorithm in action!</p>
+        </div>
+    </div>
+</body>
+</html>

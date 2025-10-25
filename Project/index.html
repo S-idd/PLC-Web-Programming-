@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoViz - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-md p-4">
+        <div class="nav-container">
+            <h1 class="text-2xl font-bold text-gray-800">AlgoViz</h1>
+            <ul class="flex space-x-6">
+                <li><a href="index.html" class="nav-link-active">Home</a></li>
+                <li><a href="algorithms.html" class="nav-link">Algorithms</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="visualizer.html" class="nav-link">Visualizer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <div class="hero-section">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Welcome to AlgoViz</h1>
+            <p class="text-lg text-gray-600 mb-6">Visualize algorithms interactively with HTML, JS, and Tailwind CSS. Explore 70+ algorithms in sorting, graphs, data structures, and more! Built for developers to learn and teach efficiently.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="visualizer.html" class="button-primary">Start Visualizing</a>
+                <a href="algorithms.html" class="button-primary bg-green-600 hover:bg-green-700">Explore Algorithms</a>
+            </div>
+        </div>
+        <div class="grid grid-cols-custom gap-6">
+            <div class="feature-card">
+                <h2 class="text-xl font-bold mb-2">Visualizer</h2>
+                <p class="mb-4">Step-by-step animations for learning algorithms like Bubble Sort.</p>
+                <div class="code-block">
+                    // Example Bubble Sort in JS
+                    function bubbleSort(arr) {
+                        for (let i = 0; i < arr.length; i++) {
+                            for (let j = 0; j < arr.length - i - 1; j++) {
+                                if (arr[j] > arr[j + 1]) {
+                                    [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                                }
+                            }
+                        }
+                        return arr;
+                    }
+                </div>
+            </div>
+            <div class="feature-card">
+                <h2 class="text-xl font-bold mb-2">Algorithms</h2>
+                <p class="mb-4">Browse 70+ algorithms by category with complexity details.</p>
+                <ul class="list-disc list-inside text-gray-600">
+                    <li>Sorting: O(n log n)</li>
+                    <li>Pathfinding: O(V + E)</li>
+                    <li>ML: O(n)</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h2 class="text-xl font-bold mb-2">About Us</h2>
+                <p class="mb-4">Learn about the project, tech stack (Tailwind, JS), and how to contribute.</p>
+                <p class="text-gray-600">Open-source on GitHub – Pull requests welcome!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
